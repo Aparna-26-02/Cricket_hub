@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Events Hub</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🏏 Cricket Events Hub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light nav-link px-3 py-2 mx-1" href="/login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-warning nav-link px-3 py-2 mx-1 text-dark" href="/register">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+<!-- Hero Section -->
+<header class="hero text-center text-white d-flex align-items-center justify-content-center">
+    <div class="hero-overlay">
+        <img src="{{ url_for('static', filename='images/3333.jpg') }}" alt="Cricket Events Hub">
+    </div>
+    <div class="hero-content">
+        <h1 class="display-4 fw-bold">Welcome to Cricket Events Hub</h1>
+        <p class="lead">Track your favorite cricket matches in one place!</p>
+        <a href="#events" class="btn btn-warning btn-lg m-2">View Events</a>
+        <a href="/events" class="search">Search Events</a>
+    </div>
+</header>
+<div class="text-center mt-4">
+    <a href="/previous_scores" class="btn btn-primary btn-lg">
+        View Previous Scores
+    </a>
+</div>
+
+    <!-- Events Section -->
+    <section id="events" class="container my-5">
+        <h2 class="text-center text-success mb-4">Upcoming Cricket Matches</h2>
+        <table class="table table-hover table-bordered">
+            <thead class="table-success">
+                <tr>
+                    <th>Date</th>
+                    <th>League</th>
+                    <th>Teams</th>
+                    <th>Venue</th>
+                    <th>Tournament</th>
+                    <th>Book Tickets</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2024-12-20</td>
+                    <td>IPL</td>
+                    <td>Mumbai Indians vs Chennai Super Kings</td>
+                    <td>Wankhede Stadium</td>
+                    <td>Domestic League</td>
+                    <td><button class="btn btn-success" onclick="showBookingModal('Mumbai Indians vs Chennai Super Kings')">Book Tickets</button></td>
+                </tr>
+                <tr>
+                    <td>2024-12-25</td>
+                    <td>ICC T20 World Cup</td>
+                    <td>India vs Australia</td>
+                    <td>Eden Gardens</td>
+                    <td>International Tournament</td>
+                    <td><button class="btn btn-success" onclick="showBookingModal('India vs Australia')">Book Tickets</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="bookingModalLabel">Book Your Tickets</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+                        <input type="hidden" id="matchName" value="">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tickets" class="form-label">Number of Tickets</label>
+                            <input type="number" class="form-control" id="tickets" required min="1">
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Book Now</button>
+                    </form>
+                    <div id="bookingConfirmation" class="text-success text-center mt-4" style="display:none;">
+                        <p>Thank you for booking your tickets! We'll be in touch with the details shortly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Section -->
+    <section id="about" class="container my-5">
+        <h2 class="text-center text-success mb-4">About Us</h2>
+        <p class="lead text-center">
+            Cricket Events Hub is your go-to platform for tracking all the major cricket events happening around the world. Whether you're following IPL, ICC tournaments, or other cricket leagues, we provide you with all the information you need—upcoming matches, results, team standings, and much more. Our mission is to connect cricket enthusiasts with the latest updates and keep them informed about every thrilling moment in the world of cricket.
+        </p>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="container my-5">
+        <h2 class="text-center text-success mb-4">What Our Users Say</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">"Cricket Events Hub has made tracking cricket matches so easy and convenient. The live updates and detailed information make it a must-use platform for any cricket fan!"</p>
+                        <p class="text-end">- John Doe</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">"A fantastic resource for keeping up with all cricket events. The search functionality is great, and I’ve never missed a game I wanted to follow!"</p>
+                        <p class="text-end">- Jane Smith</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="container my-5">
+        <h2 class="text-center text-success mb-4">Contact Us</h2>
+        <form>
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">© 2024 Cricket Events Hub | All Rights Reserved</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function showBookingModal(match) {
+    document.getElementById('matchName').value = match;  // Update the hidden input with match name
+    var modal = new bootstrap.Modal(document.getElementById('bookingModal'));
+    modal.show();
+}
+
+
+document.getElementById('bookingForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const matchName = document.getElementById('matchName').value;
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const tickets = document.getElementById('tickets').value;
+
+    try {
+        const response = await fetch('/bookings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                match_name: matchName,
+                name: name,
+                email: email,
+                tickets: tickets
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+            document.getElementById('bookingConfirmation').style.display = 'block';
+            setTimeout(() => {
+                var modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+                modal.hide();
+            }, 2000);
+        } else {
+            alert('Booking failed: ' + result.message);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Something went wrong while booking.');
+    }
+});
+</script>
+</body>
+</html>
+
+

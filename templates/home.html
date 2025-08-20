@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero text-center text-white" style="background-image: url_for('static', filename='img/banner.jpg'); background-size: cover; background-position: center; height: 400px;">
+    <div class="overlay d-flex align-items-center justify-content-center">
+        <div>
+            <h1 class="display-4 fw-bold">Welcome to Cricket Events Hub</h1>
+            <p class="lead">Your ultimate destination for cricket event tracking</p>
+            <a href="/events" class="btn btn-warning btn-lg m-2">View Events</a>
+            <a href="/search" class="btn btn-outline-light btn-lg m-2">Search Events</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <h2>Why Choose Us?</h2>
+        <p>Track all your favorite cricket events in one place, with detailed schedules, team lineups, and venues. Stay up-to-date with domestic leagues and international tournaments.</p>
+    </div>
+    <div class="col-md-6 text-center">
+        <img src="{{ url_for('static', filename='img/banner.jpg') }}" class="img-fluid rounded shadow" alt="Cricket">
+    </div>
+</div>
+{% endblock %}

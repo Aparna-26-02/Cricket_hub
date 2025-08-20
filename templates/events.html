@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Search Events</title>
+</head>
+<body>
+    <h1>Search Cricket Events</h1>
+    <form method="POST">
+        <input type="text" name="search" placeholder="Enter team name">
+        <button type="submit">Search</button>
+    </form>
+    {% if results %}
+    <h2>Results:</h2>
+    <ul>
+        {% for result in results %}
+        <li>{{ result[3] }} vs {{ result[4] }} - {{ result[2] }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</body>
+</html>

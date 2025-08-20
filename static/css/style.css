@@ -1,0 +1,246 @@
+/* General Reset */
+body, h1, h2, h3, p, ul, ol, li, a, button, input {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.hero {
+    background: url('images/hero-bg.jpg') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #28a745;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #28a745;
+}
+
+.navbar {
+    background-color: #28a745;
+    position: fixed;
+    width: 100%;
+    height: 75px;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: #fff;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #ffc107;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    color: #000;
+}
+
+.table-success th {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-text {
+    font-size: 1rem;
+    color: #333;
+}
+
+.testimonials .card {
+    margin-bottom: 2rem;
+}
+
+.testimonials .card-body {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+}
+
+.contact-form .form-label {
+    font-weight: 600;
+}
+
+.contact-form textarea {
+    resize: none;
+}
+
+footer {
+    background-color: #343a40;
+}
+
+footer p {
+    color: #adb5bd;
+}
+
+/* Modal Custom Styles */
+.modal-header {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-footer {
+    border-top: none;
+}
+
+.modal-footer .btn-close {
+    color: #fff;
+}
+
+.modal-footer .btn-success {
+    background-color: #28a745;
+    border: none;
+}
+
+.modal-footer .btn-success:hover {
+    background-color: #218838;
+}
+.search{
+    color: #000;
+    text-decoration: none;
+}
+.search :hover{
+    color: #612b2b;
+}
+.table th, .table td {
+    vertical-align: middle;
+}
+
+h1 {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+
+/* General Page Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+h1 {
+    color: #2c3e50;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Container Styling */
+.container {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+/* Table Styling */
+.table {
+    border-collapse: collapse;
+    margin: 0 auto;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.table th {
+    background-color: #343a40; /* Dark header */
+    color: #ffffff;
+    text-transform: uppercase;
+    padding: 12px;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.table td {
+    padding: 10px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+/* Zebra Striping for Table Rows */
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f2f2f2;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #e9ecef;
+    transition: background-color 0.3s ease;
+}
+
+/* Responsive Table */
+.table-responsive {
+    overflow-x: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+}
+
+/* Button Styling (Optional) */
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    color: #fff;
+}
+
